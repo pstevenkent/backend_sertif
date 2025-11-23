@@ -19,6 +19,8 @@ model kelas {
   nama       String
   deskripsi  String
   instruktor String
+
+  enrollment enrollment[]
 }
 
 model peserta {
@@ -26,8 +28,20 @@ model peserta {
   nama     String
   email    String
   nomor_hp String
+
+  enrollment enrollment[]
 }
 
 model enrollment {
+  id        Int @id @default(autoincrement()) // ID ini sekarang adalah PK
+  // ATRIBUT PIVOT TABLE  
+  pesertaId Int
+  kelasId   Int
   
+  // RELASI
+  peserta peserta @relation(fields: [pesertaId], references: [id], onDelete: Cascade)
+  kelas kelas   @relation(fields: [kelasId], references: [id], onDelete: Cascade)
+  
+  // PRIMARY KEY GABUNGAN
+  @@unique([pesertaId, kelasId])
 }

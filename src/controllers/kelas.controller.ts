@@ -1,9 +1,11 @@
 // skillhub-backend/controllers/kelas.controller.ts
 import { Request, Response } from 'express';
 // import prisma from '../models/data';
-import { PrismaClient } from '@prisma/client';
+// import { PrismaClient } from '@prisma/client';
 
-const prisma = new PrismaClient()
+// const prisma = new PrismaClient()
+
+import prisma from '../prisma';
 
 // GET /api/kelas
 export const getAllKelas = async (req: Request, res: Response) => {
@@ -22,7 +24,7 @@ export const getKelasDetail = async (req: Request, res: Response) => {
         const { id } = req.params;
 
         const data = await prisma.kelas.findUnique({
-            where: { id: Number(id) },   // convert ke number jika tipe id adalah Int
+            where: { id: Number(id) },  
         });
 
         if (!data) {

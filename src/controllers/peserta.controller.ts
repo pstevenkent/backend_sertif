@@ -1,11 +1,13 @@
 // skillhub-backend/controllers/peserta.controller.ts
 import { Request, Response } from 'express';
 
-import { PrismaClient } from '@prisma/client';
+// import { PrismaClient } from '@prisma/client';
 
-const prisma = new PrismaClient()
+// const prisma = new PrismaClient()
 
-// --- CRUD PESERTA ---
+import prisma from '../prisma';
+
+//CRUD PESERTA
 export const getAllPeserta = async (req: Request, res: Response) => {
     try {
         const data = await prisma.peserta.findMany();
@@ -22,7 +24,7 @@ export const getPesertaDetail = async (req: Request, res: Response) => {
         const { id } = req.params;
 
         const data = await prisma.peserta.findUnique({
-            where: { id: Number(id) },   // convert ke number jika tipe id adalah Int
+            where: { id: Number(id) },   
         });
 
         if (!data) {
